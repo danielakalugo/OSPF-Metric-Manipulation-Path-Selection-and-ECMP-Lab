@@ -10,7 +10,7 @@ The topology represents a connection between a headquarters network and a remote
 
 The network consists of five routers connected in a diamond topology, providing two parallel paths between R1 (Headquarters) and R5 (Remote Data Centre).
 
-![OSPF Lab 5 Topology](screenshots/ospf-lab5-topology.png)
+![OSPF Lab 5 Topology](screenshots/ospf-lab5-topology.png.png)
 
 ## Objectives
 
