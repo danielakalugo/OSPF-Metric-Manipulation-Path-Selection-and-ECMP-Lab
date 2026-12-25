@@ -4,13 +4,51 @@
 
 This project explores advanced OSPF path selection and metric manipulation using a five-router topology in EVE-NG. The lab demonstrates how OSPF calculates the shortest path, how interface costs influence routing decisions, and how Equal-Cost Multi-Path (ECMP) allows multiple paths to be installed in the routing table.
 
-The topology represents a connection between a headquarters network and a remote data centre, with two alternative paths between the endpoints.
+The topology represents a connection between a headquarters network and a remote data centre, with alternative paths between the endpoints.
 
 ## Network Topology
 
-The network consists of five routers connected in a diamond topology, providing two parallel paths between R1 (Headquarters) and R5 (Remote Data Centre).
+The following five-router topology was implemented in EVE-NG to investigate OSPF metric manipulation, path selection and routing behaviour.
 
-![OSPF Lab 5 Topology](screenshots/ospf-lab5-topology.png.png)
+![OSPF Lab 5 Network Topology](<screenshots/ospf-lab5-topology.png.png>)
+
+## Implementation and Verification
+
+### 1. R1 – Initial Routing and Path Selection
+
+The following screenshot captures the routing information and OSPF behaviour observed on R1 during the lab.
+
+![R1 Initial Routing Evidence](<screenshots/LAB 5 R1 SCREENSHOT 1.png>)
+
+### 2. R2 – Routing Table Analysis
+
+The routing table on R2 provides evidence of the routes learned through OSPF and the router's path selection decisions.
+
+![R2 Routing Table](<screenshots/R2 routing table.png>)
+
+### 3. R3 – Alternative Path Verification
+
+This screenshot captures the routing information observed on R3, providing additional evidence of OSPF operation across the alternative path.
+
+![R3 Verification](<screenshots/R3 SCREENSHOT 1.png>)
+
+### 4. R1 – Additional Routing Verification
+
+Additional verification was performed on R1 to examine its routing behaviour and forwarding decisions.
+
+![R1 Additional Verification](<screenshots/ROUTER 1 SCREENSHOT 2.png>)
+
+### 5. R4 – OSPF Configuration and Routing Analysis
+
+The following screenshots document the OSPF configuration and routing information observed on R4.
+
+**R4 – Screenshot 1**
+
+![R4 OSPF Verification 1](<screenshots/Router 4 screenshot 1.png>)
+
+**R4 – Screenshot 2**
+
+![R4 OSPF Verification 2](<screenshots/Router 4 screenshot 2.png>)
 
 ## Objectives
 
@@ -23,11 +61,13 @@ The network consists of five routers connected in a diamond topology, providing 
 
 ## Network Design
 
+The lab consists of five routers connected through two alternative paths.
+
 | Router | Role |
 |---|---|
 | R1 | Headquarters |
-| R2 | Primary/alternative transit path |
-| R3 | Alternative/primary transit path |
+| R2 | First transit path |
+| R3 | Alternative transit path |
 | R4 | Convergence router |
 | R5 | Remote Data Centre |
 
@@ -41,8 +81,6 @@ The network consists of five routers connected in a diamond topology, providing 
 | R3 – R4 | 10.0.34.0/30 |
 | R4 – R5 | 10.0.45.0/30 |
 
-Loopback interfaces were configured on the routers using their respective router IDs.
-
 ## Technologies and Concepts
 
 - EVE-NG Community Edition
@@ -55,22 +93,11 @@ Loopback interfaces were configured on the routers using their respective router
 - Routing Table Analysis
 - Asymmetric Routing
 
-## Implementation and Testing
-
-The lab explored different OSPF routing scenarios, including:
-
-1. Default OSPF cost calculation and path selection.
-2. Interface cost manipulation to influence preferred routing paths.
-3. Equal-cost path configuration and ECMP behaviour.
-4. Reference bandwidth adjustment to examine OSPF metric recalculation.
-5. Directional route selection and the implications of asymmetric routing.
-
 ## Verification Commands
 
 The following Cisco IOS commands were used to examine OSPF operation and routing decisions:
 
 ```cisco
-show ip ospf neighbor
 show ip ospf interface
 show ip route ospf
 show ip route
@@ -79,11 +106,9 @@ show ip ospf rib
 show ip ospf database
 ```
 
-These commands help verify neighbour relationships, interface metrics, installed routes, next-hop selection and OSPF routing information.
-
 ## Key Learning Outcomes
 
-This lab provided practical experience in understanding how OSPF calculates and selects routing paths. It demonstrated how interface costs and reference bandwidth influence route selection, alongside the operation of ECMP in networks with multiple equal-cost paths.
+This lab provided practical experience in understanding how OSPF calculates and selects routing paths. It explored how interface costs and reference bandwidth influence route selection, alongside the operation of ECMP in networks with multiple equal-cost paths.
 
 It also reinforced the importance of analysing forward and return traffic independently when manipulating routing metrics in multi-path network environments.
 
@@ -99,7 +124,7 @@ It also reinforced the importance of analysing forward and return traffic indepe
 
 - EVE-NG exported lab archive.
 - Network topology screenshot.
-- OSPF routing and verification screenshots.
+- Router configuration and routing verification screenshots.
 - Project documentation.
 
 ---
